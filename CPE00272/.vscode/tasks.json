@@ -1,0 +1,28 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		 {
+            "type": "cppbuild",
+            "label": "C/C++: gcc 建置作用中檔案",
+            "command": "C:\\msys64\\ucrt64\\bin\\gcc.exe", // Windows 請改成你的 gcc.exe 路徑 (例如 "C:\\MinGW\\bin\\gcc.exe")
+            "args": [
+                "-fdiagnostics-color=always",
+                "-g", // 核心：加入除錯資訊，這樣 GDB 才能運作
+                "${file}", // 目前打開的 C 檔案
+                "-o",
+                "${fileDirname}/${fileBasenameNoExtension}" // 輸出的執行檔名稱
+            ],
+            "options": {
+                "cwd": "${fileDirname}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true // 設定為預設建置工作，按 Ctrl+Shift+B 直接執行
+            },
+            "detail": "編譯器: C:\\msys64\\ucrt64\\bin\\gcc.exe",
+        }
+	]
+}
